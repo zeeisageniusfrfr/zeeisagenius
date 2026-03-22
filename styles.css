@@ -1,0 +1,1046 @@
+/* Emoji Rain Effect */
+.emoji-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.emoji-drop {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.7;
+    }
+    95% {
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(calc(100vh + 200px)) rotate(720deg);
+        opacity: 0;
+    }
+}
+.sway-cursor {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: cursorGlow 2s ease-in-out infinite alternate;
+}
+
+.sway-cursor::before {
+    content: '👆';
+    color: #3b5998;
+    text-shadow: 0 0 10px rgba(59, 89, 152, 0.8), 0 0 20px rgba(139, 157, 195, 0.6);
+    animation: cursorRainbow 3s linear infinite;
+}
+
+@keyframes cursorGlow {
+    from {
+        filter: drop-shadow(0 0 5px rgba(59, 89, 152, 0.8));
+    }
+    to {
+        filter: drop-shadow(0 0 15px rgba(139, 157, 195, 1));
+    }
+}
+
+@keyframes cursorRainbow {
+    0% { color: #3b5998; }
+    25% { color: #8b9dc3; }
+    50% { color: #dfe3ee; }
+    75% { color: #4b6fa8; }
+    100% { color: #3b5998; }
+}
+.music-control {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1001;
+}
+
+.music-btn {
+    background: #3b5998;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    animation: facebookPulse 2s infinite;
+    border-radius: 3px;
+}
+
+.music-btn:hover {
+    background: #4b6fa8;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(59, 89, 152, 0.8);
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%23ffffff">👆</text></svg>'), pointer;
+}
+
+.music-btn.off {
+    background: #666;
+    color: #ccc;
+}
+
+.music-btn.off:hover {
+    background: #777;
+    box-shadow: 0 0 15px rgba(102, 102, 102, 0.8);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.4;
+    color: #000000;
+    background: linear-gradient(135deg, rgba(59, 89, 152, 0.8) 0%, rgba(91, 143, 249, 0.6) 100%), url('Background.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%23ffffff">👆</text></svg>'), auto;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #3b5998;
+    border-bottom: 1px solid #000000;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo .logo-text {
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    animation: facebookGlitch 2s infinite;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    background: #4b6fa8;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%238b9dc3">👆</text></svg>'), pointer;
+}
+
+.donate-btn {
+    background: #dfe3ee;
+    color: #3b5998;
+    padding: 5px 10px;
+    border: 1px solid #000000;
+    font-size: 0.9rem;
+    text-decoration: none;
+    animation: facebookPulse 1s infinite;
+}
+
+.donate-btn:hover {
+    background: #ffffff;
+    text-decoration: none;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(59, 89, 152, 0.8);
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%23dfe3ee">👆</text></svg>'), pointer;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background: #ffffff;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: #dfe3ee;
+    margin-top: 70px;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(59, 89, 152, 0.03) 2px, rgba(59, 89, 152, 0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 157, 195, 0.03) 2px, rgba(139, 157, 195, 0.03) 4px);
+    animation: facebookStarfield 20s linear infinite;
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-title {
+    font-family: Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #3b5998;
+}
+
+.hero-description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #000000;
+    line-height: 1.4;
+    max-width: 600px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #3b5998;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #000000;
+    font-size: 0.9rem;
+}
+
+.hero-btn:hover {
+    background: #4b6fa8;
+    text-decoration: none;
+}
+
+.hero-bg {
+    display: none;
+}
+
+/* Section Styles */
+section {
+    padding: 40px 0;
+}
+
+.section-title {
+    font-family: Arial, sans-serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 1rem;
+    color: #3b5998;
+    margin-bottom: 10px;
+}
+
+.sponsor-message p {
+    font-size: 0.9rem;
+    color: #000000;
+    line-height: 1.4;
+}
+
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Sponsors Section */
+.sponsors {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    margin: 30px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #dfe3ee;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 600px;
+    padding: 20px;
+}
+
+.slide {
+    display: none;
+    padding: 30px;
+    text-align: center;
+    animation: slideFade 0.5s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.slide.active {
+    display: block;
+}
+
+.sponsor-logo {
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid #3b5998;
+    border-radius: 5px;
+    margin: 20px auto 25px auto;
+    display: block;
+    animation: facebookGlow 2s ease-in-out infinite alternate;
+}
+
+.sponsor-info {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.sponsor-info h4 {
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #3b5998;
+    margin-bottom: 15px;
+    animation: facebookRainbow 3s linear infinite;
+}
+
+.sponsor-info p {
+    font-size: 0.9rem;
+    color: #000000;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.sponsor-link {
+    margin-top: 15px;
+    padding: 10px 0;
+}
+
+.sponsor-link a {
+    color: #3b5998;
+    text-decoration: none;
+    font-size: 0.9rem;
+    animation: facebookBlink 1s infinite;
+}
+
+.sponsor-link a:hover {
+    text-decoration: underline;
+}
+
+/* Slideshow Controls */
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #3b5998;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 3px;
+    animation: facebookPulse 2s infinite;
+    z-index: 10;
+}
+
+.slide-btn:hover {
+    background: #4b6fa8;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 15px rgba(59, 89, 152, 0.8);
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+
+/* Slide Indicators */
+.slide-indicators {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 10px;
+    z-index: 10;
+}
+
+.indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #dfe3ee;
+    border: 1px solid #3b5998;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator:hover {
+    background: #3b5998;
+    transform: scale(1.2);
+}
+
+.indicator.active {
+    background: #3b5998;
+    animation: facebookPulse 1s infinite;
+}
+
+.sponsor-message {
+    text-align: center;
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(59, 89, 152, 0.1);
+    border-radius: 5px;
+    border: 1px solid #dfe3ee;
+}
+
+.sponsor-message h3 {
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #3b5998;
+    margin-bottom: 15px;
+}
+
+.sponsor-message p {
+    font-size: 0.9rem;
+    color: #000000;
+    line-height: 1.4;
+}
+
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* About Section */
+.about {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-text {
+    font-size: 0.9rem;
+    color: #000000;
+    line-height: 1.4;
+}
+
+/* What We Do Section */
+.what-we-do {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+}
+
+.what-we-do-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.what-we-do-item {
+    text-align: left;
+    padding: 1rem;
+    background: #f7f7f7;
+    border: 1px solid #dfe3ee;
+    margin-bottom: 1rem;
+}
+
+.what-we-do-item:hover {
+    background: #e9ebee;
+}
+
+.what-we-do-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.what-we-do-item h3 {
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #3b5998;
+}
+
+.what-we-do-item p {
+    color: #000000;
+    line-height: 1.4;
+    font-size: 0.9rem;
+}
+
+/* Issues Section */
+.issues {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+}
+
+.issues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.issue-card {
+    background: #f7f7f7;
+    border: 1px solid #dfe3ee;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.issue-card:hover {
+    background: #e9ebee;
+}
+
+.issue-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.issue-card h3 {
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #3b5998;
+}
+
+.issue-card p {
+    color: #000000;
+    line-height: 1.4;
+    font-size: 0.9rem;
+}
+
+/* Call-to-Action Section */
+.cta {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.cta-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-family: Arial, sans-serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #3b5998;
+}
+
+.cta-description {
+    font-size: 0.9rem;
+    color: #000000;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+.cta-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: normal;
+    background: #3b5998;
+    color: #ffffff;
+    border: 1px solid #000000;
+    cursor: pointer;
+    animation: facebookPulse 1s infinite;
+}
+
+.cta-btn:hover {
+    background: #4b6fa8;
+    transform: scale(1.2) rotate(2deg);
+    box-shadow: 0 0 30px rgba(59, 89, 152, 0.8);
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%23ffffff">👆</text></svg>'), pointer;
+}
+
+/* Research Section */
+.research {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.research-list,
+.resources-list {
+    margin-top: 1rem;
+}
+
+.research-item,
+.resource-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+}
+
+.research-item:hover,
+.resource-item:hover {
+    background: linear-gradient(90deg, rgba(59, 89, 152, 0.1) 0%, rgba(139, 157, 195, 0.1) 100%);
+    transform: translateX(5px);
+    padding-left: 10px;
+}
+
+.research-item:last-child,
+.resource-item:last-child {
+    border-bottom: none;
+}
+
+.research-link,
+.resource-link {
+    margin-top: 0.5rem;
+}
+
+.research-link a,
+.resource-link a {
+    color: #3b5998;
+    text-decoration: none;
+    font-size: 0.8rem;
+    animation: facebookBlink 1s infinite;
+}
+
+.research-link a:hover,
+.resource-link a:hover {
+    text-decoration: underline;
+}
+.contact {
+    background: #ffffff;
+    border: 1px solid #dfe3ee;
+    margin: 20px;
+    padding: 20px;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.team-members {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.team-member h3 {
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #3b5998;
+}
+
+.team-member p {
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+.contact-info {
+    text-align: right;
+}
+
+.contact-info p {
+    color: #000000;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Profile Styles */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-name {
+    font-family: Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3b5998;
+    margin-bottom: 0.5rem;
+    animation: facebookRainbow 3s linear infinite;
+    text-shadow: 2px 2px 0px #8b9dc3, 4px 4px 0px #dfe3ee, 6px 6px 10px rgba(59, 89, 152, 0.8);
+}
+
+.profile-status {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.profile-info {
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 0.5rem;
+}
+
+.profile-mood {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.profile-content {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #dfe3ee;
+    padding: 20px;
+    margin-bottom: 20px;
+    animation: facebookGlow 2s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 5;
+}
+
+.profile-description {
+    font-size: 0.9rem;
+    color: #000000;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.profile-link {
+    color: #3b5998;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-right: 1rem;
+    animation: facebookBlink 1s infinite;
+}
+
+.profile-link:hover {
+    text-decoration: underline;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%233b5998">👆</text></svg>'), pointer;
+}
+
+.content-box {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #dfe3ee;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 5;
+}
+
+.content-box:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 10px 30px rgba(59, 89, 152, 0.3);
+    border-color: #3b5998;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%233b5998">👆</text></svg>'), pointer;
+}
+
+.content-box h3 {
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #3b5998;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #dfe3ee;
+    padding-bottom: 0.5rem;
+}
+
+.interests-list,
+.issues-list,
+.friends-list {
+    margin-top: 1rem;
+}
+
+.interest-item,
+.issue-item,
+.friend-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+}
+
+.interest-item:hover,
+.issue-item:hover,
+.friend-item:hover {
+    background: linear-gradient(90deg, rgba(59, 89, 152, 0.1) 0%, rgba(139, 157, 195, 0.1) 100%);
+    transform: translateX(5px);
+    padding-left: 10px;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="24" font-family="Arial" font-size="24" fill="%238b9dc3">👆</text></svg>'), pointer;
+}
+
+.contact-actions {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dfe3ee;
+}
+
+.contact-info {
+    margin-bottom: 1.5rem;
+}
+
+.contact-info p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+/* Facebook-themed 2000s Animations */
+@keyframes facebookGlitch {
+    0% {
+        text-shadow: 2px 2px 0px #8b9dc3, 4px 4px 0px #dfe3ee, 6px 6px 10px rgba(59, 89, 152, 0.8);
+    }
+    25% {
+        text-shadow: -2px 2px 0px #3b5998, 4px -4px 0px #8b9dc3, 6px 6px 10px rgba(223, 227, 238, 0.8);
+    }
+    50% {
+        text-shadow: 2px -2px 0px #dfe3ee, -4px 4px 0px #3b5998, 6px 6px 10px rgba(139, 157, 195, 0.8);
+    }
+    75% {
+        text-shadow: -2px -2px 0px #8b9dc3, 4px 4px 0px #dfe3ee, 6px 6px 10px rgba(59, 89, 152, 0.8);
+    }
+    100% {
+        text-shadow: 2px 2px 0px #3b5998, 4px 4px 0px #8b9dc3, 6px 6px 10px rgba(223, 227, 238, 0.8);
+    }
+}
+
+@keyframes facebookRainbow {
+    0% { color: #3b5998; }
+    16% { color: #8b9dc3; }
+    33% { color: #dfe3ee; }
+    50% { color: #f7f7f7; }
+    66% { color: #3b5998; }
+    83% { color: #8b9dc3; }
+    100% { color: #dfe3ee; }
+}
+
+@keyframes facebookPulse {
+    0% {
+        box-shadow: 0 0 20px rgba(59, 89, 152, 0.8);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(139, 157, 195, 1);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(223, 227, 238, 0.8);
+    }
+}
+
+@keyframes facebookBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes facebookGlow {
+    from {
+        box-shadow: 0 0 20px rgba(59, 89, 152, 0.8);
+        border-color: #3b5998;
+    }
+    to {
+        box-shadow: 0 0 30px rgba(139, 157, 195, 1);
+        border-color: #8b9dc3;
+    }
+}
+
+@keyframes facebookStarfield {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: -100px 100px;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: #3b5998;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 2rem 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .what-we-do-content,
+    .issues-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .contact-info {
+        text-align: center;
+    }
+
+    .team-members {
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .issue-card,
+    .what-we-do-item {
+        padding: 1.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar scroll effect */
+.navbar.scrolled {
+    background: #3b5998;
+    border-bottom: 1px solid #000000;
+}

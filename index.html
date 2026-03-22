@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRTECT - Protect Your Data, Protect Yourself</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arial&family=Verdana&family=Times+New+Roman&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Emoji Rain Background -->
+    <div class="emoji-rain" id="emojiRain"></div>
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="bg music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Music Control Button -->
+    <div class="music-control">
+        <button id="musicToggle" class="music-btn">🎵 Music: ON</button>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home" class="logo-text">PRTECT</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#who-we-are" class="nav-link">Who We Are</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#what-we-do" class="nav-link">What We Do</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#research" class="nav-link">Research</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#sponsors" class="nav-link">Sponsors</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#donate" class="nav-link donate-btn">Donate</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="profile-header">
+                <h1 class="profile-name">PRTECT</h1>
+                <p class="profile-status">"Protecting students online"</p>
+                <p class="profile-info">Digital Safety Advocacy Group</p>
+                <p class="profile-status">Last active: Now</p>
+                <p class="profile-mood">Mood: Focused</p>
+            </div>
+            
+            <div class="profile-content">
+                <h2 class="section-title">About PRTECT</h2>
+                <p class="profile-description">
+                    Protect Your Data, Protect Yourself. In today's digital world, your personal information is constantly at risk. 
+                    From privacy breaches to online scams, learn how to safeguard your digital life and stay protected against cyber threats.
+                </p>
+                <a href="#who-we-are" class="profile-link">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="who-we-are">
+        <div class="container">
+            <h2 class="section-title">Who We Are</h2>
+            <div class="content-box">
+                <p>
+                    We are students from University of Southern Philippines Foundation committed to promoting 
+                    digital safety and awareness among our peers and community. Our mission is to empower 
+                    young people with the knowledge and tools they need to navigate the digital world safely.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="what-we-do" id="what-we-do">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="content-box">
+                <h3>PRTECT's Interests</h3>
+                <div class="interests-list">
+                    <div class="interest-item">
+                        <strong>Digital Safety</strong> - Raising awareness about digital privacy risks and best practices for online safety
+                    </div>
+                    <div class="interest-item">
+                        <strong>Educational Campaigns</strong> - Sharing tips and running campaigns to promote responsible digital behavior
+                    </div>
+                    <div class="interest-item">
+                        <strong>Community Building</strong> - Encouraging students to support each other in creating a safer digital environment
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Issues Section -->
+    <section class="issues" id="issues">
+        <div class="container">
+            <h2 class="section-title">PRTECT's Blurbs</h2>
+            <div class="content-box">
+                <h3>About us:</h3>
+                <p>
+                    We focus on protecting students from online threats including cyberbullying, scams, and data breaches. 
+                    Our goal is to create a safer digital environment for everyone.
+                </p>
+                
+                <h3>Who we'd like to meet:</h3>
+                <p>
+                    Students, educators, parents, and anyone interested in digital safety and online privacy. 
+                    Together we can make the internet a safer place for young people.
+                </p>
+                
+                <h3>Key Issues:</h3>
+                <div class="issues-list">
+                    <div class="issue-item">
+                        <strong>Cyberbullying</strong> - Online harassment and bullying can have serious emotional and psychological impacts
+                    </div>
+                    <div class="issue-item">
+                        <strong>Online Scams</strong> - From phishing emails to fake websites, scammers constantly target young people
+                    </div>
+                    <div class="issue-item">
+                        <strong>Data Breaches</strong> - Personal data theft and breaches are increasingly common
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research and Articles Section -->
+    <section class="research" id="research">
+        <div class="container">
+            <h2 class="section-title">PRTECT's Research & Resources</h2>
+            <div class="content-box">
+                <h3>Latest Digital Safety Research</h3>
+                <div class="research-list">
+                    <div class="research-item">
+                        <strong>Student Privacy in the Digital Age</strong> - Comprehensive study on data protection for students aged 13-18, highlighting common vulnerabilities and best practices for online safety.
+                        <div class="research-link">
+                            <a href="https://www.unicef.org/protection/online-safety" class="profile-link" target="_blank">Read Full Study</a>
+                        </div>
+                    </div>
+                    <div class="research-item">
+                        <strong>Cyberbullying Prevention Strategies</strong> - Research-based approaches to identify, prevent, and respond to cyberbullying incidents in educational environments.
+                        <div class="research-link">
+                            <a href="https://www.stopbullying.gov/cyberbullying" class="profile-link" target="_blank">View Guidelines</a>
+                        </div>
+                    </div>
+                    <div class="research-item">
+                        <strong>Digital Literacy for Youth</strong> - Analysis of digital literacy programs and their effectiveness in teaching young people about online privacy and security.
+                        <div class="research-link">
+                            <a href="https://www.digital-literacy.org/research" class="profile-link" target="_blank">Download Report</a>
+                        </div>
+                    </div>
+                    <div class="research-item">
+                        <strong>Social Media Safety Framework</strong> - Evidence-based framework for safe social media use among teenagers, with practical tips for parents and educators.
+                        <div class="research-link">
+                            <a href="https://www.connectsafely.org/social-media" class="profile-link" target="_blank">Access Framework</a>
+                        </div>
+                    </div>
+                    <div class="research-item">
+                        <strong>Data Breach Impact Study</strong> - Investigation into the psychological and educational impacts of data breaches on student populations and learning environments.
+                        <div class="research-link">
+                            <a href="https://www.pewresearch.org/internet/2023/05/15/americans-privacy-experiences" class="profile-link" target="_blank">Read Findings</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Recommended Resources</h3>
+                <div class="resources-list">
+                    <div class="resource-item">
+                        <strong>Digital Safety Toolkit</strong> - Free downloadable resources for schools and parents to implement digital safety programs.
+                        <div class="resource-link">
+                            <a href="https://www.commonsensemedia.org/toolkit" class="profile-link" target="_blank">Get Toolkit</a>
+                        </div>
+                    </div>
+                    <div class="resource-item">
+                        <strong>Online Safety Certification</strong> - Certification program for students to demonstrate their understanding of digital safety principles.
+                        <div class="resource-link">
+                            <a href="https://www.netsmartz.org/certification" class="profile-link" target="_blank">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="resource-item">
+                        <strong>Parent Guide to Digital Privacy</strong> - Comprehensive guide for parents to understand and protect their children's digital privacy.
+                        <div class="resource-link">
+                            <a href="https://www.familyonline.org/parent-guide" class="profile-link" target="_blank">Download Guide</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section class="sponsors" id="sponsors">
+        <div class="container">
+            <h2 class="section-title">PRTECT's Sponsors</h2>
+            <div class="content-box">
+                <h3>Our Amazing Partners</h3>
+                <div class="slideshow-container">
+                    <div class="slide">
+                        <img src="Monster Energy.jpg" alt="Monster Energy Drink" class="sponsor-logo">
+                        <div class="sponsor-info">
+                            <h4>Monster Energy</h4>
+                            <div class="sponsor-link">
+                                <a href="https://www.monsterenergy.com" class="profile-link">Visit Monster</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="Venum.jpg" alt="Venum Boxing Gloves" class="sponsor-logo">
+                        <div class="sponsor-info">
+                            <h4>Venum Boxing Gloves</h4>
+                            <div class="sponsor-link">
+                                <a href="https://www.venum.com" class="profile-link">Shop Venum</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="XBox 360.jpg" alt="Xbox 360" class="sponsor-logo">
+                        <div class="sponsor-info">
+                            <h4>Xbox 360</h4>
+                            <div class="sponsor-link">
+                                <a href="https://www.xbox.com" class="profile-link">Explore Xbox</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slideshow Controls -->
+                    <button class="slide-btn prev-btn" onclick="changeSlide(-1)">❮</button>
+                    <button class="slide-btn next-btn" onclick="changeSlide(1)">❯</button>
+                    
+                    <!-- Slide Indicators -->
+                    <div class="slide-indicators">
+                        <span class="indicator" onclick="currentSlide(1)"></span>
+                        <span class="indicator" onclick="currentSlide(2)"></span>
+                        <span class="indicator" onclick="currentSlide(3)"></span>
+                    </div>
+                </div>
+                
+                <div class="sponsor-message">
+                    <h3>Support Our Sponsors</h3>
+                    <p>These amazing partners help us continue our mission to promote digital safety. Please support them as they support us!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="cta" id="donate">
+        <div class="container">
+            <div class="content-box">
+                <h2 class="section-title">Support PRTECT</h2>
+                <p>
+                    Help us continue our mission to promote digital safety. Your support allows us to reach more 
+                    students and create a safer digital environment for everyone.
+                </p>
+                <div class="contact-actions">
+                    <a href="#contact" class="profile-link">Contact Us</a>
+                    <button class="cta-btn">Donate</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contacting PRTECT</h2>
+            <div class="content-box">
+                <div class="contact-info">
+                    <p><strong>Email:</strong> protect@prTECT.org</p>
+                    <p><strong>School:</strong> University of Southern Philippines Foundation</p>
+                    <p><strong>SpaceHey URL:</strong> https://spacehey.com/prtect</p>
+                </div>
+                
+                <h3>PRTECT's Friends</h3>
+                <div class="friends-list">
+                    <div class="friend-item">
+                        <strong>Zara Nicola M. Tagactac</strong> - Advocacy Lead
+                    </div>
+                    <div class="friend-item">
+                        <strong>Uzziah Henrich N. Diaz</strong> - Technical Lead
+                    </div>
+                </div>
+                
+                <div class="contact-actions">
+                    <a href="#" class="profile-link">Add to Friends</a>
+                    <a href="#" class="profile-link">Send Message</a>
+                    <a href="#" class="profile-link">Add to Favorites</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
